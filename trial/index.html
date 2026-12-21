@@ -15,7 +15,8 @@
       var params = {cta_source: 'trial', transport_type: 'beacon'};
       if (link.dataset.ctaIntent) params.cta_intent = link.dataset.ctaIntent;
       if (link.dataset.ctaPosition) params.cta_position = link.dataset.ctaPosition;
-      if (url.hostname === 'lin.ee' || url.hostname === 'line.me' || url.hostname.endsWith('.line.me')) gtag('event', 'line_click', params);
+      if (link.dataset.ctaIntent === 'review') gtag('event', 'review_click', params);
+      else if (url.hostname === 'lin.ee' || url.hostname === 'line.me' || url.hostname.endsWith('.line.me')) gtag('event', 'line_click', params);
       else if (url.origin === location.origin && /^\/trial\/?$/.test(url.pathname)) { params.cta_intent = 'trial'; gtag('event', 'trial_click', params); }
       else if (url.origin === location.origin && /^\/visit\/?$/.test(url.pathname)) { params.cta_intent = 'visit'; gtag('event', 'visit_click', params); }
     });
@@ -77,7 +78,7 @@
     <div class="assurance"><span>完全個室・マンツーマン</span><span>運動初心者歓迎</span><span>無料駐車場あり</span></div>
     <section class="trial-section intro">
       <div><p class="eyebrow">YOUR OWN PACE</p><h2>「自分にもできるかな」<br>その気持ちからで、<br>大丈夫です。</h2></div>
-      <div><p>体力に自信がない。何から始めればいいか分からない。人目が気になってしまう。</p><p>TRACEは、短期間の変化だけでなく、続けられる身体づくりを大切にするジムです。まずは体験で、空間やトレーニングが自分に合うか確かめてください。</p><p class="accent-note">体験だけでも大丈夫。無理な勧誘はありません。</p></div>
+      <div><p>体力に自信がない。何から始めればいいか分からない。人目が気になってしまう。</p><p>TRACEは、短期間の変化だけでなく、続けられる身体づくりを大切にするジムです。まずは体験で、空間やトレーニングが自分に合うか確かめてください。</p><p class="accent-note">体験だけでも大丈夫。無理な勧誘はありません。</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B8%E3%83%A0%20TRACE&amp;query_place_id=ChIJOTp2c_jLQTURK-CNH6N4rfk" target="_blank" rel="noopener noreferrer" data-cta-intent="review" data-cta-position="intro">Googleマップで口コミを見る ↗</a></div>
     </section>
     <section class="trial-section" id="experience">
       <p class="eyebrow">TRIAL EXPERIENCE</p><h2>初回体験で、できること。</h2><p class="section-lead">今の体力や目標を伺い、無理のない内容で進めます。</p>
