@@ -15,7 +15,9 @@
       var params = {cta_source: 'home', transport_type: 'beacon'};
       if (link.dataset.ctaIntent) params.cta_intent = link.dataset.ctaIntent;
       if (link.dataset.ctaPosition) params.cta_position = link.dataset.ctaPosition;
-      if (url.hostname === 'lin.ee' || url.hostname === 'line.me' || url.hostname.endsWith('.line.me')) gtag('event', 'line_click', params);
+      if (link.dataset.ctaIntent === 'review') gtag('event', 'review_click', params);
+      else if (link.dataset.ctaIntent === 'seasonal_article') { params.cta_target = url.pathname; gtag('event', 'seasonal_article_click', params); }
+      else if (url.hostname === 'lin.ee' || url.hostname === 'line.me' || url.hostname.endsWith('.line.me')) gtag('event', 'line_click', params);
       else if (url.origin === location.origin && /^\/trial\/?$/.test(url.pathname)) { params.cta_intent = 'trial'; gtag('event', 'trial_click', params); }
       else if (url.origin === location.origin && /^\/visit\/?$/.test(url.pathname)) { params.cta_intent = 'visit'; gtag('event', 'visit_click', params); }
     });
@@ -51,6 +53,33 @@
     /* Pricing details: keep essential cost and eligibility text readable. */
     #price .price-card__label, #price .price-card__note, #price .price__note { color: #b8b8b8; }
     #price .price-card__list li, #price .section-desc { color: #c5c5c5; }
+    .trace-mobile-booking { display: none; }
+    .trace-review-link { margin-top: 1.5rem; text-align: center; }
+    .trace-review-link .btn { max-width: 100%; white-space: normal; }
+    .trace-faq-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .trace-faq-actions .btn { max-width: 100%; white-space: normal; }
+    .trace-faq-consult { margin-top: 18px; color: #dedede; }
+    .trace-faq-consult a { text-decoration: underline; text-underline-offset: 4px; }
+    .trace-seasonal-card { margin-bottom: 16px; }
+    @media (max-width: 767px) {
+      body.page-top { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+      .page-top .trace-mobile-booking {
+        display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px;
+        position: fixed; z-index: 95; left: 0; right: 0; bottom: 0;
+        padding: 8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+        background: #111; border-top: 1px solid #404040; box-shadow: 0 -4px 20px rgba(0,0,0,.24);
+      }
+      .trace-mobile-booking a {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        min-height: 58px; min-width: 0; padding: 5px; text-align: center; border-radius: 8px;
+        border: 1px solid #c8e635; line-height: 1.35; font-size: 14px; font-weight: 700;
+        background: #171717; color: #fff;
+      }
+      .trace-mobile-booking a:first-child { background: #c8e635; color: #111; }
+      .trace-mobile-booking a small { font-size: 12px; font-weight: 500; }
+      .trace-mobile-booking a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+      .trace-faq-actions { flex-direction: column; align-items: stretch; }
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -674,6 +703,9 @@
             <blockquote class="voice-card__text">「完全個室なので人目が気にならず、フォームを丁寧に教えてもらえます。リバウンド経験がありましたが、無理のない方法で進められています。」</blockquote>
           </article>
         </div>
+        <div class="trace-review-link reveal">
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B8%E3%83%A0%20TRACE&amp;query_place_id=ChIJOTp2c_jLQTURK-CNH6N4rfk" target="_blank" rel="noopener noreferrer" data-cta-intent="review" data-cta-position="voice">Googleマップで口コミを見る ↗</a>
+        </div>
       </div>
     </section>
 
@@ -911,7 +943,12 @@
         <div class="faq__footer reveal">
           <div class="faq__divider" aria-hidden="true"></div>
           <p class="faq__footer-lead">まだ不安なことはありませんか？</p>
-          <p class="faq__footer-text">どんな小さなことでも<br>お気軽にLINEでご相談ください。</p>
+          <p class="faq__footer-text">体験だけでも、見学だけでも大丈夫です。</p>
+          <div class="trace-faq-actions">
+            <a class="btn btn--line btn--lg" href="/trial/" data-cta-intent="trial" data-cta-position="faq">初回体験のご案内・予約</a>
+            <a class="btn btn--ghost" href="/visit/" data-cta-intent="visit" data-cta-position="faq">無料見学のご案内・予約</a>
+          </div>
+          <p class="trace-faq-consult"><a href="https://lin.ee/Y4Hz0uT" target="_blank" rel="noopener noreferrer" data-cta-intent="consultation" data-cta-position="faq">公式LINEで質問・相談する</a></p>
         </div>
       </div>
     </section>
@@ -923,6 +960,15 @@
           <h2 class="section-title reveal" id="column-heading">無理なく続けるためのヒント</h2>
           <p class="section-desc reveal">佐賀市で自分に合うパーソナルジムを探している方へ。料金だけでなく、指導内容や通いやすさ、体験時に確かめたいことは、<a href="column/saga-personal-gym-how-to-choose/">ジム選びの5つのポイント</a>で紹介しています。</p>
         </div>
+        <a class="column-preview__card trace-seasonal-card reveal" id="seasonal-column" href="/column/saga-ceremony-diet/" data-cta-intent="seasonal_article" data-cta-position="column">
+          <img class="column-preview__image" src="/column/saga-ceremony-diet/ceremony-hero-wide.jpg" alt="桜の下でフォーマルウェアを着た女性" width="1672" height="941" loading="lazy" decoding="async">
+          <div>
+            <p class="column-preview__meta">季節の特集</p>
+            <h3 class="column-preview__title">卒業式・入学式までに痩せたい！今ならまだ間に合う</h3>
+            <p class="column-preview__text">春の大切な日に向けた無理のない身体づくりと、40分コース・ひる得プランをご紹介します。</p>
+          </div>
+          <span class="column-preview__arrow" aria-hidden="true">→</span>
+        </a>
         <a class="column-preview__card reveal" href="column/private-personal-gym-benefits/">
           <img class="column-preview__image" src="assets/img/column-frequency-lat.webp" alt="佐賀市の完全個室パーソナルジム TRACEのトレーニング環境" width="900" height="1200" loading="lazy" decoding="async">
           <div>
@@ -1048,6 +1094,28 @@
     </div>
   </footer>
 
+  <nav class="trace-mobile-booking" aria-label="体験・見学予約">
+    <a href="/trial/" data-cta-intent="trial" data-cta-position="sticky"><span>初回体験予約</span><small>3,300円（税込）</small></a>
+    <a href="/visit/" data-cta-intent="visit" data-cta-position="sticky"><span>無料見学予約</span><small>0円</small></a>
+  </nav>
+  <script>
+    (function () {
+      // Seasonal feature uses only already-published articles. January's special
+      // article can be selected after it is published; until then use the beginner guide.
+      var card = document.getElementById('seasonal-column');
+      if (!card) return;
+      var month = Number(new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Tokyo', month:'numeric'}).format(new Date()));
+      var beginner = ['/column/personal-gym-beginner-guide/','/assets/img/hero-gym.webp','TRACEのカウンセリング風景','パーソナルジムは初心者でも大丈夫？','初めての体験の流れや服装・持ち物をチェック。無理なく運動を始めたい方へ。',1024,768];
+      var diet = ['/column/saga-personal-gym-diet/','/assets/img/program-02.webp','TRACEでのパーソナルトレーニング風景','佐賀市でダイエットするならパーソナルジム？','夏に向けて無理なく身体づくりを続けるためのポイントをご紹介します。',1024,768];
+      var daytime = ['/column/saga-personal-gym-daytime/','/assets/img/hero-gym.webp','TRACEのカウンセリング風景','佐賀市で昼間に通えるパーソナルジム','40分から始める運動習慣。平日昼のひる得プランをご紹介します。',1024,768];
+      var item = month === 1 || month === 8 || month === 9 ? beginner : month >= 4 && month <= 7 ? diet : month === 10 || month === 11 ? daytime : null;
+      if (!item) return;
+      card.href = item[0];
+      var img = card.querySelector('img'); img.src = item[1]; img.alt = item[2]; img.width = item[5]; img.height = item[6];
+      card.querySelector('.column-preview__title').textContent = item[3];
+      card.querySelector('.column-preview__text').textContent = item[4];
+    })();
+  </script>
   <script src="script.js?v=202607282" defer></script>
 </body>
 </html>
