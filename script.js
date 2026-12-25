@@ -16,6 +16,8 @@
   var lastScrollY = 0;
   var isMenuOpen = false;
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobileView = window.matchMedia('(max-width: 767px)');
+  var scrollPending = false;
 
   function handleScroll() {
     var currentScrollY = window.scrollY;
@@ -23,7 +25,7 @@
     if (header) {
       header.classList.toggle('is-scrolled', currentScrollY > scrollThreshold);
 
-      if (!isMenuOpen && currentScrollY > 400) {
+      if (!mobileView.matches && !isMenuOpen && currentScrollY > 400) {
         header.classList.toggle('is-hidden', currentScrollY > lastScrollY && currentScrollY > 500);
       } else {
         header.classList.remove('is-hidden');
@@ -31,6 +33,50 @@
     }
 
     lastScrollY = currentScrollY;
+  }
+
+  function queueScroll() {
+    if (scrollPending) return;
+    scrollPending = true;
+    window.requestAnimationFrame(function () {
+      scrollPending = false;
+      handleScroll();
+    });
+  }
+
+  function initMobileBooking() {
+    var bar = document.querySelector('.trace-mobile-booking');
+    var hero = document.querySelector('.hero');
+    var final = document.querySelector('.cta');
+    if (!bar || !hero || !final || !('IntersectionObserver' in window)) return;
+    function update() {
+      bar.hidden = !mobileView.matches || hero.getBoundingClientRect().bottom > 0 ||
+        final.getBoundingClientRect().top < window.innerHeight;
+    }
+    var observer = new IntersectionObserver(update);
+    observer.observe(hero);
+    observer.observe(final);
+    var access = document.getElementById('access');
+    var footer = document.querySelector('.footer');
+    if (access) observer.observe(access);
+    if (footer) observer.observe(footer);
+    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('hashchange', update);
+    window.addEventListener('popstate', update);
+    update();
+  }
+
+  function initMap() {
+    var button = document.querySelector('.access__map-load');
+    var map = document.querySelector('.access__map[data-src]');
+    if (!button || !map) return;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      map.src = map.dataset.src;
+      map.hidden = false;
+      button.hidden = true;
+      map.focus();
+    }, { once: true });
   }
 
   function openMenu() {
@@ -89,7 +135,7 @@
   function initScrollReveal() {
     if (!revealElements.length) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (mobileView.matches || prefersReducedMotion || !('IntersectionObserver' in window)) {
       revealElements.forEach(function (el) {
         el.classList.add('is-visible');
       });
@@ -115,9 +161,6 @@
 
     revealElements.forEach(function (el) {
       if (!el.closest('.hero')) {
-        if (!prefersReducedMotion) {
-          el.style.willChange = 'transform, opacity';
-        }
         observer.observe(el);
       }
     });
@@ -126,7 +169,7 @@
   function initHeroReveal() {
     var heroReveals = document.querySelectorAll('.hero .reveal');
 
-    if (prefersReducedMotion) {
+    if (mobileView.matches || prefersReducedMotion) {
       heroReveals.forEach(function (el) {
         el.classList.add('is-visible');
       });
@@ -145,6 +188,7 @@
   }
 
   function initStaggerReveal() {
+    if (mobileView.matches || prefersReducedMotion) return;
     var groups = document.querySelectorAll(
       '.feature__grid, .flow__steps, .program__grid, .result__grid, .equipment__grid, .price__grid, .voice__grid, .faq__list'
     );
@@ -205,7 +249,7 @@
 
     window.scrollTo({
       top: Math.max(0, targetPosition),
-      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      behavior: (mobileView.matches || prefersReducedMotion) ? 'auto' : 'smooth'
     });
   }
 
@@ -299,7 +343,9 @@
   function init() {
     initExternalLinks();
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', queueScroll, { passive: true });
+    initMobileBooking();
+    initMap();
     initMenu();
     initStaggerReveal();
     initHeroReveal();
@@ -314,12 +360,6 @@
       scrollToHash(window.location.hash, 3);
     });
 
-    window.addEventListener('load', function () {
-      initFaqPathScroll();
-      if (window.location.hash) {
-        scrollToHash(window.location.hash, 5);
-      }
-    });
   }
 
   if (document.readyState === 'loading') {

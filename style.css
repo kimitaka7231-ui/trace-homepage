@@ -3610,3 +3610,27 @@ html {
   .column-preview__image { width: 100%; aspect-ratio: 16 / 10; object-position: 50% 38%; }
   .column-preview__arrow { display: none; }
 }
+
+/* 2026-12-26: reduce scroll/compositing overhead and duplicate mobile CTAs. */
+.access__map[hidden], .access__map-load[hidden] { display: none; }
+.access__map-load {
+  display: block; width: 100%; min-height: 112px; padding: 1.25rem;
+  color: var(--color-text); background: var(--color-bg-card);
+  text-align: center; font-weight: 600;
+}
+@media (max-width: 767px) {
+  html { scroll-behavior: auto; }
+  .page-top .header.is-scrolled { background: #0a0a0a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-top .nav { background: #0a0a0a; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-top .header { transition: none; }
+  .page-top .header.is-hidden { transform: none; }
+  .page-top .hero__reserve { background: rgba(10,10,10,.88); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-top .btn--outline, .page-top .float-bar, .page-top .concept__badge { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .page-top .reveal, .page-top .hero__inner .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
+  .page-top .hero__scroll-line { animation: none; }
+  .page-top .photo__img { filter: none; }
+  .page-top .btn, .page-top .column-preview__card { transition: none; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .page-top .btn:hover, .page-top .column-preview__card:hover { transform: none; }
+}
