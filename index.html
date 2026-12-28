@@ -15,7 +15,8 @@
       var params = {cta_source: 'home', transport_type: 'beacon'};
       if (link.dataset.ctaIntent) params.cta_intent = link.dataset.ctaIntent;
       if (link.dataset.ctaPosition) params.cta_position = link.dataset.ctaPosition;
-      if (link.dataset.ctaIntent === 'review') gtag('event', 'review_click', params);
+      if (link.dataset.ctaIntent === 'daytime_article' && url.origin === location.origin && /^\/column\/saga-personal-gym-daytime\/?$/.test(url.pathname)) { params.cta_intent = 'daytime'; gtag('event', 'daytime_article_click', params); }
+      else if (link.dataset.ctaIntent === 'review') gtag('event', 'review_click', params);
       else if (link.dataset.ctaIntent === 'seasonal_article') { params.cta_target = url.pathname; gtag('event', 'seasonal_article_click', params); }
       else if (url.hostname === 'lin.ee' || url.hostname === 'line.me' || url.hostname.endsWith('.line.me')) gtag('event', 'line_click', params);
       else if (url.origin === location.origin && /^\/trial\/?$/.test(url.pathname)) { params.cta_intent = 'trial'; gtag('event', 'trial_click', params); }
@@ -760,7 +761,7 @@
             <img class="photo__img" src="assets/img/price-plan.png" alt="TRACE 料金プラン詳細（40分・60分・90分コース、入会金¥10,000）" width="800" height="1200" loading="lazy" decoding="async">
           </figure>
         </details>
-        <p class="price__note reveal">※入会金 ¥10,000（税込）。通常40分4回23,000円、ひる得40分4回20,000円（平日10:00〜17:00限定）から。全コースの詳細は上記料金表をご確認ください。都度払い・回数券もご用意しています。料金を比較するときのポイントは「<a href="column/saga-personal-gym-price/">佐賀市のパーソナルジムの料金はいくら？</a>」でも紹介しています。</p>
+        <p class="price__note reveal">※入会金 ¥10,000（税込）。通常40分4回23,000円、ひる得40分4回20,000円（平日10:00〜17:00限定）から。全コースの詳細は上記料金表をご確認ください。都度払い・回数券もご用意しています。料金を比較するときのポイントは「<a href="column/saga-personal-gym-price/">佐賀市のパーソナルジムの料金はいくら？</a>」でも紹介しています。平日昼に通いたい方は<a href="/column/saga-personal-gym-daytime/" data-cta-intent="daytime_article" data-cta-position="price">40分・ひる得プランの通い方</a>をご覧ください。</p>
         <p class="trace-price-links reveal"><a href="/trial/" data-cta-intent="trial" data-cta-position="price">初回体験の詳細</a> ・ <a href="/visit/" data-cta-intent="visit" data-cta-position="price">無料見学の詳細</a></p>
       </div>
     </section>
