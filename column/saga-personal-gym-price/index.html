@@ -16,7 +16,7 @@
       if (link.dataset.ctaPosition) params.cta_position = link.dataset.ctaPosition;
       if (link.dataset.ctaIntent === 'daytime_article' && url.origin === location.origin && /^\/column\/saga-personal-gym-daytime\/?$/.test(url.pathname)) { params.cta_intent = 'daytime'; gtag('event', 'daytime_article_click', params); }
       else if (url.hostname === 'lin.ee' || url.hostname === 'line.me' || url.hostname.endsWith('.line.me')) gtag('event', 'line_click');
-      else if (url.origin === location.origin && /^\/trial\/?$/.test(url.pathname)) gtag('event', 'trial_click');
+      else if (url.origin === location.origin && /^\/trial\/?$/.test(url.pathname)) gtag('event', 'trial_click', Object.assign(params, {cta_intent:'trial'}));
       else if (url.origin === location.origin && /^\/visit\/?$/.test(url.pathname)) gtag('event', 'visit_click');
     });
   </script>
@@ -36,12 +36,30 @@
   <link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../column.css">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"佐賀市のパーソナルジムの料金はいくら？料金の見方と選び方","description":"佐賀市でパーソナルジムを探す方へ、料金を見るときのポイントとTRACEの料金を解説します。","datePublished":"2026-09-19","dateModified":"2026-12-28","author":{"@type":"Person","name":"川嶋 仁飛","@id":"https://trace-gym.jp/#trainer","url":"https://trace-gym.jp/#trainer","jobTitle":"代表トレーナー"},"publisher":{"@type":"Organization","name":"パーソナルジム TRACE","logo":{"@type":"ImageObject","url":"https://trace-gym.jp/assets/img/logo-mark.png"}},"mainEntityOfPage":"https://trace-gym.jp/column/saga-personal-gym-price/","image":"https://trace-gym.jp/assets/img/hero-gym.webp"}
+  {"@context":"https://schema.org","@type":"Article","headline":"佐賀市のパーソナルジムの料金はいくら？料金の見方と選び方","description":"佐賀市でパーソナルジムを探す方へ、料金を見るときのポイントとTRACEの料金を解説します。","datePublished":"2026-09-19","dateModified":"2027-01-01","author":{"@type":"Person","name":"川嶋 仁飛","@id":"https://trace-gym.jp/#trainer","url":"https://trace-gym.jp/#trainer","jobTitle":"代表トレーナー"},"publisher":{"@type":"Organization","name":"パーソナルジム TRACE","logo":{"@type":"ImageObject","url":"https://trace-gym.jp/assets/img/logo-mark.png"}},"mainEntityOfPage":"https://trace-gym.jp/column/saga-personal-gym-price/","image":"https://trace-gym.jp/assets/img/hero-gym.webp"}
   </script>
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://trace-gym.jp/"},{"@type":"ListItem","position":2,"name":"お役立ち情報","item":"https://trace-gym.jp/column/"},{"@type":"ListItem","position":3,"name":"パーソナルジムの料金","item":"https://trace-gym.jp/column/saga-personal-gym-price/"}]}
   </script>
+
+<!-- TRACE_NEWYEAR_2027_START -->
+<style id="trace-newyear-2027-css">
+.trace-newyear-2027{box-sizing:border-box;background:#191f18;color:#f5f7ee;border:1px solid #b5d84b;border-radius:10px;padding:clamp(16px,3vw,26px);margin:18px auto;max-width:850px;text-align:left;line-height:1.65;overflow-wrap:anywhere}
+.trace-newyear-2027[hidden]{display:none!important}
+.trace-newyear-2027 .ny-kicker{color:#c7f34b;font-size:.83rem;font-weight:800;letter-spacing:.035em;margin:0 0 6px}
+.trace-newyear-2027 .ny-head{font-size:clamp(17px,4vw,23px);font-weight:850;color:#c7f34b;line-height:1.5;margin:0 0 6px}
+.trace-newyear-2027 .ny-benefits{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;color:#fff;font-size:clamp(16px,3.8vw,21px);font-weight:800}
+.trace-newyear-2027 .ny-benefits span{display:inline-block}
+.trace-newyear-2027 .ny-terms,.trace-newyear-2027 .ny-book{font-size:clamp(13px,3.3vw,15px);color:#f0f3e9;margin:8px 0 0;line-height:1.65}
+.trace-newyear-2027 .ny-link{display:inline-block;color:#c7f34b;text-decoration:underline;text-underline-offset:4px;font-weight:700;margin-top:8px;font-size:15px}
+.trace-newyear-2027 .ny-link:focus-visible{outline:2px solid white;outline-offset:3px}
+.trace-newyear-2027.ny-compact{padding:14px 17px;text-align:center}
+.trace-newyear-2027.ny-compact .ny-benefits{justify-content:center}
+.trace-newyear-2027.ny-home{max-width:850px;width:calc(100% - 32px);margin:18px auto}
+@media(max-width:360px){.trace-newyear-2027.ny-compact{padding:12px 10px}}
+</style>
+<!-- TRACE_NEWYEAR_2027_END -->
 </head>
 <body>
 <header class="column-header"><div class="column-header__inner"><a href="../../"><img class="column-header__logo" src="../../assets/img/logo.svg" alt="パーソナルジム TRACE" width="112" height="28"></a><a class="column-header__back" href="../">記事一覧へ</a></div></header>
@@ -79,6 +97,14 @@
 <h3>平日10時〜17時のひる得プラン</h3>
 <ul><li>40分：月4回20,000円／月8回36,000円</li><li>60分：月4回34,000円／月8回65,000円</li><li>90分：月4回47,000円／月8回90,000円</li></ul>
 <p>平日の日中に通える方は、<a href="/column/saga-personal-gym-daytime/" data-cta-intent="daytime_article" data-cta-position="price">昼間の40分コース・ひる得プランの通い方</a>もご覧ください。</p>
+
+<!-- TRACE_NEWYEAR_2027_START -->
+<aside class="trace-newyear-2027 " aria-label="2027年 新春入会キャンペーン">
+<p class="ny-kicker">2027年 新春入会キャンペーン｜1月4日〜1月31日</p>
+<p class="ny-head">新年のスタートを、もっと始めやすく。</p>
+<p class="ny-benefits"><span>初回体験 3,300円 → 無料</span><span>初月コース料金 10％OFF</span></p>
+<p class="ny-terms">新規のお客様で、キャンペーン期間中の体験当日にご入会いただいた方が対象です。入会金は通常通り10,000円（税込）、2か月目以降は通常料金です。</p><p class="ny-book">平日の日中・土日の体験予約も受付。ご希望の日時を公式LINEでご相談ください。</p><a class="ny-link" href="/trial/" data-cta-intent="trial" data-cta-position="campaign_price">初回体験の詳細・予約はこちら</a></aside>
+<!-- TRACE_NEWYEAR_2027_END -->
 <h3>都度払い・初回費用</h3>
 <p>都度払いは40分8,000円、60分10,000円、90分15,000円です。入会金は10,000円、初回体験は3,300円、見学は無料です。</p>
 <p>例えば通常の40分コースを月4回利用すると1回あたり5,750円です。通える時間帯や回数に合わせて比較しましょう。適用条件や詳細は<a href="../../#price">公式料金案内</a>をご覧のうえ、<a href="../../trial/">初回体験</a>でご確認ください。</p>
@@ -94,4 +120,8 @@
 <aside class="article-cta"><h2>料金と通い方を体験で相談する</h2><p>初回体験は3,300円（税込）。自分に合う頻度やプランもご相談いただけます。</p><a class="article-cta__button" href="../../trial/">体験内容・予約を見る</a></aside>
 </div></div></main>
 <footer class="column-footer"><div class="column-container"><a href="../../privacy/">プライバシーポリシー</a><br>&copy; 2026 パーソナルジム TRACE</div></footer>
+
+<!-- TRACE_NEWYEAR_2027_START -->
+<script id="trace-newyear-2027-expiry">/* Hide expired announcement even before the scheduled source cleanup. */(function(){if(Date.now()>=Date.parse('2027-02-01T00:00:00+09:00'))document.querySelectorAll('.trace-newyear-2027').forEach(function(el){el.hidden=true;});})();</script>
+<!-- TRACE_NEWYEAR_2027_END -->
 </body></html>
